@@ -1,38 +1,324 @@
-.App {
-  text-align: center;
+/* 🌐 Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* 🖥️ Base Page Layout */
+body {
   min-height: 100vh;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+/* 🌍 Top Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* items on the right */
+  padding: 12px 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+  height: 60px;
+}
+
+/* 🔗 Navbar Buttons (Right Side) */
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+/* 📚 Navbar Title (Centered) */
+.navbar-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* 🩵 Navbar Buttons */
+.nav-links a,
+.nav-links button {
+  background: #ffffff;
+  color: #0984e3;
+  padding: 6px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  border: 1px solid #dfe6e9;
+  cursor: pointer;
+}
+
+.nav-links a:hover,
+.nav-links button:hover {
+  background: #dff1ff;
+  transform: scale(1.05);
+}
+
+/* 📦 Form Container (Login/Register) */
+.container {
+  margin-top: 140px;
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* ✨ Smooth Entrance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🏷️ Form Heading */
+h3 {
+  font-size: 24px;
+  color: #0984e3;
+  margin-bottom: 20px;
+}
+
+/* 📄 Form Inputs */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid #dcdde1;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #0984e3;
+  box-shadow: 0 0 4px rgba(41, 128, 185, 0.3);
+  outline: none;
+}
+
+/* 🔘 Buttons */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #0984e3, #74b9ff);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #3498db, #74b9ff);
+}
+
+/* 📩 Messages */
+p {
+  margin-top: 15px;
+  color: #2d3436;
+  font-size: 14px;
+}
+
+a {
+  color: #0984e3;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============================= */
+/* 🧭 Sidebar (Dashboard) */
+/* ============================= */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 220px;
+  height: calc(100vh - 60px);
+  background: #ffffff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  padding: 25px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Sidebar Title */
+.sidebar h3 {
+  text-align: center;
+  color: #0984e3;
+  font-weight: 600;
+  margin-bottom: 25px;
+  font-size: 18px;
+}
+
+/* Sidebar Menu */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar li {
+  margin: 18px 0;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: #2d3436;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+  background: #eaf4ff;
+  color: #0984e3;
+  transform: translateX(5px);
+}
+
+/* Sidebar Logout Button */
+.logout-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #0984e3, #74b9ff);
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #74b9ff;
+  transform: translateY(-2px);
+}
+
+/* ============================= */
+/* 📊 Dashboard Layout */
+/* ============================= */
+/* ============================= */
+/* 📊 Dashboard Layout */
+/* ============================= */
+.dashboard-page {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+/* Right-side dashboard area */
+.dashboard-content {
+  flex: 1;
+  margin-left: 240px; /* Leaves space for sidebar */
+  padding: 60px 50px;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.dashboard-content h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-weight: 600;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.dashboard-content p {
+  font-size: 16px;
+  color: #dfe6e9;
+  margin-bottom: 25px;
+}
+
+/* Dashboard Options List */
+.dashboard-options ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dashboard-options li {
+  font-size: 16px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.dashboard-options li:hover {
+  transform: translateX(5px);
+  color: #dff9fb;
+}
+
+
+/* ============================= */
+/* 📱 Responsive Design */
+/* ============================= */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 180px;
   }
-  to {
-    transform: rotate(360deg);
+  .dashboard-content {
+    margin-left: 200px;
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .navbar-title {
+    position: static;
+    transform: none;
+    margin-top: 5px;
+  }
+
+  .container {
+    margin-top: 160px;
+    width: 90%;
+  }
+
+  .sidebar {
+    display: none; /* Hide sidebar on small screens */
+  }
+
+  .dashboard-content {
+    margin-left: 0;
   }
 }
