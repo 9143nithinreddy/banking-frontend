@@ -1,16 +1,15 @@
 import React from "react";
 import Sidebar from "./Sidebar";
-import "../App.css";
+import ViewBooks from "./ViewBooks";
+import "../styles/dashboard.css";
 
 const UserDashboard = () => {
-  const username = localStorage.getItem("username");
-
   return (
     <div className="dashboard-page">
       <Sidebar />
       <div className="dashboard-content">
-        <h2>Welcome, {username}</h2>
-        <p>This is your user dashboard.</p>
+        <h2>User Dashboard</h2>
+        <ViewBooks />
       </div>
     </div>
   );

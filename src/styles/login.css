@@ -1,0 +1,12 @@
+.login-container {
+  width: 360px;
+  background: white;
+  padding: 30px;
+  margin: 100px auto;
+  border-radius: 8px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+}
