@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/library-management-frontend/static/css/main.3fe9c80d.css",
+    "main.js": "/library-management-frontend/static/js/main.a5c77c05.js",
+    "static/js/453.576ca47b.chunk.js": "/library-management-frontend/static/js/453.576ca47b.chunk.js",
+    "index.html": "/library-management-frontend/index.html",
+    "main.3fe9c80d.css.map": "/library-management-frontend/static/css/main.3fe9c80d.css.map",
+    "main.a5c77c05.js.map": "/library-management-frontend/static/js/main.a5c77c05.js.map",
+    "453.576ca47b.chunk.js.map": "/library-management-frontend/static/js/453.576ca47b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3fe9c80d.css",
+    "static/js/main.a5c77c05.js"
+  ]
+}
